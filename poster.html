@@ -3,110 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fieldnote</title>
+<title>Fieldnote · Personal memory agent · Deepak Dhinwa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-
-:root { --ink:#1c1915; --muted:#5c564c; --line:#d9d1c3; --paper:#f6f1e7; --card:#fffdf8; --accent:#2F4A6E; }
-* { box-sizing:border-box; }
-body { margin:0; background:#e7e1d6; color:var(--ink); font-family:Georgia, "Iowan Old Style", serif; }
-.sheet { max-width:1180px; margin:28px auto; background:var(--paper); border:1px solid var(--line); }
-header { display:flex; justify-content:space-between; gap:24px; padding:26px 32px 16px; border-bottom:3px solid var(--accent); }
-h1 { font-size:34px; line-height:1.05; margin:0 0 8px; letter-spacing:-0.4px; }
-.claim { margin:0; font-family:"Segoe UI", sans-serif; font-size:16px; color:var(--muted); max-width:720px; }
-.kicker { font-family:"Segoe UI", sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
-.tags { font-family:"Segoe UI", sans-serif; font-size:12px; text-align:right; color:var(--muted); }
-.tags span { display:inline-block; border:1px solid var(--line); padding:4px 8px; margin:0 0 6px 6px; background:var(--card); }
-.path { display:grid; grid-template-columns:repeat(4,1fr); list-style:none; margin:0; padding:0; border-bottom:1px solid var(--line); }
-.path li { padding:12px 16px 14px; border-right:1px solid var(--line); }
-.path li:last-child { border-right:0; }
-.path b { display:block; font-family:"Segoe UI", sans-serif; font-size:11px; letter-spacing:0.12em; color:var(--accent); margin-bottom:4px; }
-.path span { font-family:"Segoe UI", sans-serif; font-size:13.5px; line-height:1.35; }
-.grid, .band { display:grid; grid-template-columns:1.15fr 1fr 0.9fr; }
-.band { border-top:1px solid var(--line); }
-section { padding:18px 22px 8px; border-right:1px solid var(--line); }
-section:last-child { border-right:0; }
-h2 { font-family:"Segoe UI", sans-serif; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 10px; color:var(--accent); }
-p, li { font-family:"Segoe UI", sans-serif; font-size:14.5px; line-height:1.45; }
-ul { margin:0; padding-left:18px; }
-.stat { border-top:1px solid var(--line); padding:10px 0; }
-.stat b { display:block; font-size:26px; font-family:Georgia, serif; }
-.stat span { font-family:"Segoe UI", sans-serif; font-size:12px; color:var(--muted); }
-.out { font-family:Consolas, monospace; font-size:12.5px; line-height:1.55; background:var(--card); border:1px solid var(--line); padding:10px 12px; margin:0 0 8px; white-space:pre-wrap; }
-.shots { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:8px 22px 18px; border-top:1px solid var(--line); }
-.shots.one { grid-template-columns:1fr; }
-.shots.two { grid-template-columns:1.15fr 1fr; }
-.shots figure { margin:0; background:var(--card); border:1px solid var(--line); }
-.shots img { width:100%; height:190px; object-fit:contain; background:#fff; display:block; }
-.shots.one img { height:280px; }
-.shots figcaption { font-family:"Segoe UI", sans-serif; font-size:12px; color:var(--muted); padding:6px 8px 8px; }
-.next { margin:0; padding:12px 28px 16px; border-top:1px solid var(--line); font-family:"Segoe UI", sans-serif; font-size:13.5px; color:var(--muted); line-height:1.45; }
-.next b { color:var(--ink); font-weight:600; }
-footer { display:flex; justify-content:space-between; gap:20px; padding:16px 28px 22px; border-top:1px solid var(--line); font-family:"Segoe UI", sans-serif; font-size:14px; }
-code { font-family:Consolas, monospace; background:var(--card); border:1px solid var(--line); padding:2px 6px; }
-@media (max-width:800px) {
-  .grid, .band, .path, .shots, .shots.two { grid-template-columns:1fr; }
-  section { border-right:0; border-bottom:1px solid var(--line); }
-  header, footer { display:block; }
-  .tags { text-align:left; margin-top:12px; }
+:root{
+  --accent:#2bbfab; --accent-ink:#0f7a69;
+  --hair:#e5e5e5; --chip:#0000001a; --chip-soft:#f5f5f5;
+  --ink:#1a1a1a; --ink-soft:#413d3c; --meta:#666; --caption:#999;
+  --hero:#262d34;
+  --display:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --hl:1.5px solid var(--hair);
 }
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font-family:var(--body);-webkit-font-smoothing:antialiased}
+.page{max-width:1280px;margin:0 auto;padding:0 40px}
+.cap{font-family:var(--mono);text-transform:uppercase;letter-spacing:1.4px;font-size:13px}
+.chip{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;
+  background:var(--chip);color:#000;padding:6px 9px;line-height:1;white-space:nowrap}
+.chip.soft{background:var(--chip-soft)}
+.chip.teal{background:#e7f6f8;color:var(--accent-ink)}
+.btn{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.42px;text-transform:uppercase;padding:13px 18px;
+  text-decoration:none;color:#000;box-shadow:inset 0 0 0 1.5px #000;line-height:1}
+.btn.accent{background:var(--accent);color:#fff;box-shadow:none}
 
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:118%;font-weight:500;font-size:21px;letter-spacing:-.3px}
+.logo svg{width:24px;height:24px}
+.navlinks{display:flex}
+.navlinks span{font-family:var(--mono);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:9px 16px;
+  box-shadow:inset 0 0 0 1px #000;margin-left:-1px;background:#fff}
+.navlinks span.on{background:var(--accent);color:#fff;box-shadow:none;margin-left:6px}
+
+/* hero */
+.hero{position:relative;background:var(--hero);color:#fff;overflow:hidden;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:26px 34px 0}
+.hero:before{content:"";position:absolute;inset:0;
+  background:
+   radial-gradient(60% 55% at 78% 28%,#5d6a70cc 0%,transparent 70%),
+   radial-gradient(45% 40% at 22% 85%,#7a5a3a99 0%,transparent 70%),
+   radial-gradient(40% 35% at 60% 95%,#c98a5266 0%,transparent 70%),
+   linear-gradient(180deg,#1d2329 0%,#2c343b 55%,#1a1e22 100%)}
+.hero:after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.16;mix-blend-mode:overlay}
+.hero > *{position:relative;z-index:1}
+.hero .top{display:flex;justify-content:space-between;gap:20px}
+.hero .top .cap{font-size:12.5px;margin:0}
+.hero .top .cap b{font-weight:400}
+.hero h1{font-family:var(--display);font-stretch:118%;font-weight:500;font-size:92px;line-height:.92;letter-spacing:-3px;margin:120px 0 28px;max-width:1120px}
+.hero h1 em{font-style:normal;color:#ffffff85}
+.hero .lede-row{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end;padding-bottom:30px}
+.hero .lede{font-size:18.5px;line-height:1.38;letter-spacing:.3px;margin:0;color:#ffffffe6;max-width:640px}
+.hero .lede:before{content:"↘ "}
+.hero dl{margin:0;display:grid;grid-template-columns:86px 1fr;gap:8px 16px;font-size:14px}
+.hero dt{font-family:var(--mono);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#ffffff99;padding-top:2px}
+.hero dd{margin:0;color:#fff;line-height:1.35}
+.hero dd a{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff66}
+.strip{display:flex;border-top:1.5px solid #fff;margin:0 -34px}
+.strip .lab{flex:0 0 150px;padding:14px 20px;font-family:var(--mono);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;border-right:1.5px solid #fff;line-height:1.3}
+.strip .items{display:flex;flex:1;overflow:hidden}
+.strip .items span{flex:1 0 auto;padding:17px 20px;font-family:var(--display);font-stretch:118%;font-weight:500;font-size:17px;border-right:1px solid #ffffff40;white-space:nowrap;text-align:center}
+.strip .items span:last-child{border-right:0}
+
+/* sections */
+section.s{margin-top:72px}
+.sh{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;border:var(--hl);padding:20px}
+.sh h2{font-family:var(--display);font-stretch:118%;font-weight:500;font-size:56px;letter-spacing:-1.2px;line-height:1.1;margin:0 0 10px}
+.sh .r{padding-top:6px;font-size:19px;line-height:1.3;letter-spacing:.5px;color:var(--meta)}
+.box{border:var(--hl);border-top:0}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:20px 20px 24px;border-right:var(--hl)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--display);font-stretch:118%;font-weight:500;font-size:54px;letter-spacing:-1.6px;line-height:1;margin:22px 0 12px}
+.stat b small{font-size:26px;color:var(--caption);letter-spacing:-.5px}
+.stat span:last-child{display:block;font-size:14.5px;line-height:1.4;color:var(--ink-soft)}
+
+/* architecture */
+.flow{display:grid}
+.node{padding:20px 18px 22px;border-right:var(--hl);position:relative}
+.node:last-child{border-right:0}
+.node .num{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--caption)}
+.node h3{font-family:var(--display);font-stretch:118%;font-weight:500;font-size:23px;letter-spacing:-.4px;margin:30px 0 10px}
+.node p{margin:0 0 14px;font-size:13.6px;line-height:1.45;color:var(--ink-soft)}
+.node .chip{background:var(--chip-soft)}
+.node:not(:last-child):after{content:"→";position:absolute;right:-9px;top:17px;background:#fff;font-size:15px;padding:0 2px;line-height:1}
+.rail{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px;border-top:var(--hl)}
+.rail .chip b{font-weight:600}
+code{font-family:var(--mono);font-size:.86em;background:var(--chip-soft);padding:1px 5px}
+
+/* gradient cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr)}
+.card{position:relative;color:#fff;padding:22px 20px 24px;min-height:470px;overflow:hidden;display:flex;flex-direction:column}
+.card:after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.22;mix-blend-mode:overlay;pointer-events:none}
+.card > *{position:relative;z-index:1}
+.g1{background:radial-gradient(80% 60% at 20% 15%,#9b7a86 0%,transparent 70%),radial-gradient(70% 60% at 85% 95%,#c79a63 0%,transparent 70%),linear-gradient(170deg,#6f5865,#8d6a57)}
+.g2{background:radial-gradient(70% 55% at 80% 10%,#8fa3a3 0%,transparent 70%),radial-gradient(80% 60% at 15% 95%,#7d7350 0%,transparent 70%),linear-gradient(170deg,#4a6466,#5e6a55)}
+.g3{background:radial-gradient(75% 55% at 75% 15%,#a58792 0%,transparent 70%),radial-gradient(80% 60% at 25% 95%,#9a7f73 0%,transparent 70%),linear-gradient(170deg,#7a6170,#8a7570)}
+.card .cap{font-size:11px;color:#ffffffcc}
+.card h3{font-family:var(--body);font-weight:400;font-size:32px;letter-spacing:-.6px;line-height:1.12;margin:12px 0 26px}
+.card h3 span{border-bottom:1.5px solid #fff}
+.term{background:#fff;color:var(--ink);border-radius:10px;box-shadow:0 24px 60px #00000038;margin-top:auto;overflow:hidden}
+.term .bar,.window .bar{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid #00000014}
+.term .bar i,.window .bar i{width:8px;height:8px;border-radius:50%;background:#00000024;display:block}
+.term .bar span,.window .bar span{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--caption)}
+.term ul{list-style:none;margin:0;padding:8px 16px 10px}
+.term li{font-size:13.3px;line-height:1.48;padding:8px 0 8px 18px;position:relative;color:var(--ink-soft);border-bottom:1px solid #00000010}
+.term li:last-child{border-bottom:0}
+.term li:before{content:"→";position:absolute;left:0;top:8px;color:var(--accent-ink);font-size:12px}
+.term li b{color:#000;font-weight:600}
+
+/* results */
+.results{display:grid;grid-template-columns:1fr 1.08fr}
+.rows{border-right:var(--hl)}
+.row{display:grid;grid-template-columns:52px 1fr;gap:6px;padding:22px 20px;border-bottom:var(--hl);font-size:17px;line-height:1.42;letter-spacing:.2px;color:var(--ink)}
+.row:last-child{border-bottom:0}
+.row .chip{justify-self:start;align-self:start;margin-top:3px}
+.row b{font-weight:600;color:#000}
+.panel{padding:20px;background:#f7f7f7}
+.panel .cap{font-size:11px;color:var(--meta)}
+.panel h3{font-family:var(--display);font-stretch:118%;font-weight:500;font-size:26px;letter-spacing:-.5px;margin:8px 0 16px}
+table.t{width:100%;border-collapse:collapse;font-size:13.6px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--hair)}
+table.t th{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--meta);text-align:left;font-weight:500;padding:12px;background:#9999991a;border-bottom:1px solid #99999940}
+table.t td{padding:12px;border-bottom:1px solid #99999940;color:var(--ink);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t td.num{font-family:var(--mono);white-space:nowrap}
+table.t tr.hi td{background:#e7f6f8}
+table.t tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.window{background:#fff;border-radius:10px;box-shadow:0 24px 60px #0000002e;overflow:hidden}
+.window pre{margin:0;padding:14px 16px 16px;font-family:var(--mono);font-size:12px;line-height:1.75;color:var(--ink);white-space:pre-wrap}
+.window pre .k{font-weight:500;color:#000} .window pre .d{color:var(--caption)} .window pre .w{font-weight:600;color:#000} .window pre .o{color:var(--accent-ink);font-weight:500}
+
+/* gallery */
+.gallery{display:grid;gap:20px;padding:20px}
+.gallery figure{margin:0}
+.gallery .img{background:#f5f5f5;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px}
+.gallery.dark .img{background:#161820}
+.gallery img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.gallery figcaption{margin-top:12px}
+.gallery figcaption p{margin:8px 0 0;font-size:15.5px;color:var(--ink)}
+
+/* footer */
+footer{margin-top:96px;border-top:var(--hl);padding-top:40px}
+.ft{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.ctas{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.col{border-top:1.5px solid #000;padding-top:10px}
+.col .cap{font-size:10.5px;color:var(--meta)}
+.col p{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.col .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.word{font-family:var(--display);font-stretch:118%;font-weight:500;color:#e5e5e5;font-size:150px;letter-spacing:-6px;line-height:.85;margin:70px 0 0;white-space:nowrap;overflow:hidden}
+.legal{display:flex;justify-content:space-between;padding:18px 0 26px;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--meta)}
+@media (max-width:960px){
+  .page{padding:0 16px}
+  .hero{padding:20px 18px 0}.strip{margin:0 -18px}
+  .hero h1{font-size:52px;letter-spacing:-1.5px;margin-top:70px}
+  .hero .lede-row,.sh,.results,.ft{grid-template-columns:1fr}
+  .stats,.cards{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr !important}.node{border-right:0;border-bottom:var(--hl)}.node:after{display:none}
+  .gallery{grid-template-columns:1fr !important}.rows{border-right:0;border-bottom:var(--hl)}
+  .stat{border-right:0;border-bottom:var(--hl)}
+  .word{font-size:72px;letter-spacing:-2px}.strip .lab{flex-basis:100px}
+}
 </style>
 </head>
 <body>
-<article class="sheet">
+<div class="page">
+  <nav class="nav">
+    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="16" height="16" fill="none" stroke="#000" stroke-width="3"/><rect x="13" y="13" width="16" height="16" fill="#000"/></svg>Deepak Dhinwa</div>
+    <div class="navlinks"><span>Project 03 / 11</span><span>Agentic RAG</span><span class="on">Poster</span></div>
+  </nav>
 
-  <header>
+  <header class="hero">
+    <div class="top"><p class="cap"><b>Local RAG</b> &nbsp;·&nbsp; Multi-agent &nbsp;·&nbsp; LoRA fine-tuning</p><p class="cap">October 2025 to November 2025</p></div>
     <div>
-      <p class="kicker">Built app</p>
-      <h1>Fieldnote</h1>
-      <p class="claim">Your notes stay on this machine. Ask a question, and the answer comes back with the passage it used.</p>
+      <h1>Your documents.<br><em>Your machine</em>.</h1>
+      <div class="lede-row">
+        <p class="lede">A private memory over bills, notes, journals and coursework. Everything runs locally on Ollama: folder- and date-aware retrieval answers with citations, while specialist agents mine patterns, write insights and draw charts. Two small models were LoRA fine-tuned for the agent roles.</p>
+        <dl>
+          <dt>Project</dt><dd>Fieldnote · Personal memory agent</dd>
+          <dt>Role</dt><dd>Solo build at IIT Bombay: retrieval, agents, fine-tuning, UI</dd>
+          <dt>Links</dt><dd><a href="https://github.com/Deepak-Dhinwa/IBU">GitHub ↗</a></dd>
+        </dl>
+      </div>
     </div>
-    <div class="tags"><span>Ollama</span><span>Chroma</span><span>Streamlit</span></div>
+    <div class="strip"><div class="lab">Built<br>with</div><div class="items"><span>LangChain</span><span>Ollama</span><span>Chroma</span><span>LoRA</span><span>QLoRA</span><span>Streamlit</span></div></div>
   </header>
-  <ol class="path">
-    <li><b>01 · File it</b><span>A PDF, a text file, or a typed note goes into one of six folders.</span></li>
-    <li><b>02 · Embed it</b><span>nomic-embed-text, running in Ollama, stores the chunks in a local Chroma index.</span></li>
-    <li><b>03 · Ask</b><span>The question is rewritten for search, then limited to the folders and dates you picked.</span></li>
-    <li><b>04 · Go further</b><span>On the retrieved text: a pattern, an insight, a chart, or a pass over a whole folder.</span></li>
-  </ol>
-  <div class="grid">
-    <section><h2>Question</h2><ul>
-      <li>Can a private archive answer from the notes you choose, and show where the sentence came from?</li>
-    </ul></section>
-    <section><h2>Why this path</h2><ul>
-      <li>A single prompt over every note mixes a bill with a journal. Folders and dates are the filter.</li>
-      <li>Local models keep the archive off a hosted API. llama3 writes. The embedder never leaves the machine.</li>
-    </ul></section>
-    <section><h2>What held</h2>
-      <div class="stat"><b>6</b><span>folders: Academic, Journal, Bills, Events, Personal, Ideas</span></div>
-      <div class="stat"><b>44</b><span>chunks already in the store</span></div>
-      <div class="stat"><b>7</b><span>documents behind those chunks</span></div>
-    </section>
-  </div>
-  <div class="band">
-    <section><h2>Reading the result</h2><ul>
-      <li>A question over Academic returns the course notes that were retrieved, and says when the notes do not contain the thing you asked.</li>
-      <li>Pattern and insight run on that same context. If the text has numbers, the insight step can chart them.</li>
-      <li>A separate pass summarizes whole folders across a date range, instead of answering one question.</li>
-    </ul></section>
-    <section><h2>A real output</h2>
-      <div class="out">folders   Academic
-query     academic notes
-chunks    cited from the course file
-writer    llama3, local</div>
-      <p>Sample notes live in <code>sample_data</code>.</p>
-    </section>
-    <section><h2>What is switched on</h2><ul>
-      <li>The running writer is llama3. Embeddings are nomic-embed-text.</li>
-      <li>A fine-tuned adapter is kept under <code>fine_tuning</code> and left off, so the app uses the models already pulled.</li>
-    </ul></section>
-  </div>
-  <p class="next"><b>Needs.</b> Ollama has to be up, with those two models pulled. If it is down, the page has nothing to answer with.</p>
-  <footer>
-    <div><h2>Stack</h2><p>Streamlit, Chroma, Ollama. Environment is <code>IBU_venv</code>.</p></div>
-    <div><h2>Look at it</h2><p>Run <code>.\run.ps1</code> after Ollama is up.</p></div>
-  </footer>
 
-</article>
+  <section class="s">
+    <div class="sh"><div><h2>At a glance</h2><span class="chip">Key results</span></div><div class="r">The numbers that matter, measured on held-out data or real runs.</div></div>
+    <div class="box"><div class="stats"><div class="stat"><span class="chip soft">A</span><b>100%</b><span>local: no document leaves the laptop</span></div><div class="stat"><span class="chip soft">B</span><b>4</b><span>specialist agents over 6 memory folders</span></div><div class="stat"><span class="chip soft">C</span><b>0.57%</b><span>of TinyLlama trained with 4-bit LoRA</span></div><div class="stat"><span class="chip soft">D</span><b>4.9→0.44</b><span>insight-writer training loss over 3 epochs</span></div></div></div>
+  </section>
+
+  <section class="s">
+    <div class="sh"><div><h2>Ingest, recall, then let the agents work</h2><span class="chip">Architecture</span></div><div class="r"></div></div>
+    <div class="box"><div class="flow" style="grid-template-columns:repeat(6,1fr)"><div class="node"><div class="num">01 / 06</div><h3>Ingest</h3><p>PDF / TXT / typed notes, chunked 1000/200 (notes 500/100), tagged with folder and date.</p><span class="chip">PyMuPDF · LangChain</span></div><div class="node"><div class="num">02 / 06</div><h3>Embed</h3><p>nomic-embed-text vectors in a persistent Chroma store.</p><span class="chip">Ollama · Chroma</span></div><div class="node"><div class="num">03 / 06</div><h3>Enhance</h3><p>llama3 rewrites the question before retrieval.</p><span class="chip">ChatOllama</span></div><div class="node"><div class="num">04 / 06</div><h3>Recall</h3><p>Folder + date-range filters, top-K slider, grounded answer with citations.</p><span class="chip">Chroma filters</span></div><div class="node"><div class="num">05 / 06</div><h3>Agents</h3><p>Insight Writer, Pattern Miner, map-reduce Global Miner, Visualisation agent.</p><span class="chip">LangChain</span></div><div class="node"><div class="num">06 / 06</div><h3>UI</h3><p>Streamlit chat, ingest panel, agent controls, Plotly charts.</p><span class="chip">Streamlit · Plotly</span></div></div></div>
+  </section>
+
+  <section class="s">
+    <div class="sh"><div><h2>The work</h2><span class="chip">What was built</span></div><div class="r">Three tracks of engineering, from data to a running system.</div></div>
+    <div class="cards"><article class="card g1"><span class="cap">01 · Retrieval</span><h3><span>Memory with structure</span></h3><div class="term"><div class="bar"><i></i><i></i><i></i><span>Retrieval</span></div><ul><li>Six folders (Academic, Bills, Events, Ideas, Journal, Personal) as <b>metadata filters</b>, combined with date ranges.</li><li>Query rewriting before search, citations after it.</li></ul></div></article><article class="card g2"><span class="cap">02 · Agents</span><h3><span>More than question-answering</span></h3><div class="term"><div class="bar"><i></i><i></i><i></i><span>Agents</span></div><ul><li><b>Global Stratified Miner</b>: map-reduce across every folder for cross-life patterns.</li><li><b>Visualisation agent</b> emits JSON specs that become 1–3 Plotly charts.</li><li>Insight and pattern agents with tight word budgets for readable output.</li></ul></div></article><article class="card g3"><span class="cap">03 · Fine-tuning</span><h3><span>Small models, specific jobs</span></h3><div class="term"><div class="bar"><i></i><i></i><i></i><span>Fine-tuning</span></div><ul><li>Synthetic datasets generated with llama3: <b>280</b> insight and <b>60</b> pattern examples.</li><li><b>QLoRA on TinyLlama-1.1B</b> (r=8, α=16, all attention + MLP projections), merged checkpoints.</li><li>Sidebar switch between llama3 and the fine-tuned models.</li></ul></div></article></div>
+  </section>
+
+  <section class="s">
+    <div class="sh"><div><h2>What it delivers</h2><span class="chip">Results</span></div><div class="r">Fine-tuning · TinyLlama-1.1B</div></div>
+    <div class="box"><div class="results"><div class="rows"><div class="row"><span class="chip">01</span><span>Private by design: embeddings, retrieval and generation all run on the local GPU through Ollama.</span></div><div class="row"><span class="chip">02</span><span>Questions can be scoped to a folder and a date range, so 'what did I spend on groceries in October' hits only bills.</span></div><div class="row"><span class="chip">03</span><span>Agents turn raw recall into <b>insights, patterns and charts</b> in the same chat.</span></div><div class="row"><span class="chip">04</span><span>Fine-tuned 1.1B models train in minutes on a laptop GPU: 873 s for the insight writer, loss <b>4.89 → 0.44</b>.</span></div></div>
+      <div class="panel"><span class="cap">Fine-tuning · TinyLlama-1.1B</span><h3>LoRA runs</h3><table class="t">
+<tr><th>Agent</th><th>Examples</th><th>Steps</th><th>Trainable</th><th>Loss</th><th>Time</th></tr>
+<tr class="hi"><td>Insight writer</td><td class="num">280</td><td class="num">105</td><td class="num">6.3M · 0.57%</td><td class="num">4.89 → 0.44</td><td class="num">873 s</td></tr>
+<tr><td>Pattern miner</td><td class="num">60</td><td class="num">24</td><td class="num">6.3M · 0.57%</td><td class="num">1.95 → 1.70</td><td class="num">245 s</td></tr>
+</table>
+<div class="window" style="margin-top:18px"><div class="bar"><i></i><i></i><i></i><span>localhost:8501 · recall</span></div><pre><span class="k">folder</span>   Bills      <span class="k">dates</span>  2025-10-01 → 2025-10-31
+<span class="k">top-k</span>    8          <span class="k">model</span>  llama3 · nomic-embed-text
+<span class="d">→</span> grounded answer + citations
+<span class="d">→</span> Visualisation agent: <span class="w">Distribution</span> chart, <span class="w">Comparison</span> chart</pre></div></div></div></div>
+  </section>
+
+  <section class="s"><div class="sh"><div><h2>Gallery</h2><span class="chip">From the project</span></div><div class="r">Plots, curves and screens straight from the notebooks and the running app.</div></div><div class="box"><div class="gallery dark" style="grid-template-columns:repeat(3,1fr)"><figure><div class="img"><img src="DEMO/Screenshot%202025-11-03%20230212.png" alt="Visualisation agent, spending breakdown"></div><figcaption><span class="chip teal">Figure 01</span><p>Visualisation agent, spending breakdown</p></figcaption></figure><figure><div class="img"><img src="DEMO/Screenshot%202025-11-03%20230129.png" alt="Recall with citations"></div><figcaption><span class="chip teal">Figure 02</span><p>Recall with citations</p></figcaption></figure><figure><div class="img"><img src="DEMO/Screenshot%202025-11-03%20230146.png" alt="Bills query + fine-tuned model switch"></div><figcaption><span class="chip teal">Figure 03</span><p>Bills query + fine-tuned model switch</p></figcaption></figure></div></div></section>
+
+  <footer>
+    <div class="ft">
+      <div class="ctas"><a class="btn accent" href="https://github.com/Deepak-Dhinwa/IBU">View on GitHub ↗</a><a class="btn" href="https://deepakdhinwa.me">deepakdhinwa.me ↗</a></div>
+      <div class="col"><span class="cap">Run it</span><p>Start Ollama with <code>llama3</code> and <code>nomic-embed-text</code>, then <code>.\run.ps1</code>. Demo video in <code>DEMO/</code>.</p></div>
+      <div class="col"><span class="cap">Next</span><p>A grounding and conciseness eval set, and the fine-tuned agents as the default once they beat llama3 on it.</p></div>
+    </div>
+    <div class="ft" style="margin-top:34px"><div></div><div class="col" style="grid-column:span 2"><span class="cap">Stack</span><div class="chips"><span class="chip soft">Python</span><span class="chip soft">LangChain</span><span class="chip soft">Ollama</span><span class="chip soft">llama3</span><span class="chip soft">nomic-embed-text</span><span class="chip soft">ChromaDB</span><span class="chip soft">PyMuPDF</span><span class="chip soft">PEFT</span><span class="chip soft">bitsandbytes</span><span class="chip soft">Streamlit</span><span class="chip soft">Plotly</span></div></div></div>
+    <div class="word">Fieldnote</div>
+    <div class="legal"><span>Deepak Dhinwa · IIT Bombay</span><span>Fieldnote · Personal memory agent</span><span>github.com/Deepak-Dhinwa</span></div>
+  </footer>
+</div>
 </body>
 </html>
